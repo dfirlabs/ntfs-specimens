@@ -298,13 +298,13 @@ call :run_diskpart MountVHD.diskpart
 
 rem Step 3 remove hard links.
 
-del /f /q x:\testdir3\hardlink2;
-del /f /q x:\testdir5\hardlink4;
-del /f /q x:\testdir7\hardlink6;
-del /f /q x:\testdir9\hardlink8;
-del /f /q x:\testdir11\hardlink10;
-del /f /q x:\testdir13\hardlink12;
-del /f /q x:\testdir15\hardlink14;
+del /f /q x:\testdir3\hardlink2
+del /f /q x:\testdir5\hardlink4
+del /f /q x:\testdir7\hardlink6
+del /f /q x:\testdir9\hardlink8
+del /f /q x:\testdir11\hardlink10
+del /f /q x:\testdir13\hardlink12
+del /f /q x:\testdir15\hardlink14
 
 echo select vdisk file=%cd%\%specimenspath%\%imagename% > UnmountVHD.diskpart
 echo detach vdisk >> UnmountVHD.diskpart
@@ -435,8 +435,8 @@ echo "testfile11" > x:\testdir1\testfile11
 echo "testfile12" > x:\testdir1\testfile12
 echo "testfile13" > x:\testdir1\testfile13
 echo "testfile14" > x:\testdir1\testfile14
-14ho "testfile15" > x:\testdir1\testfile15
-14ho "testfile16" > x:\testdir1\testfile16
+echo "testfile15" > x:\testdir1\testfile15
+echo "testfile16" > x:\testdir1\testfile16
 
 rem Step 2 ensure $FILE_NAME of testdir1 is stored in an attribute list.
 echo "ads1" > x:\testdir1:ads1

@@ -14,7 +14,7 @@ assert_availability_binary()
 {
 	local BINARY=$1;
 
-	which ${BINARY} > /dev/null 2>&1;
+	which "${BINARY}" > /dev/null 2>&1;
 	if test $? -ne ${EXIT_SUCCESS};
 	then
 		echo "Missing binary: ${BINARY}";
@@ -53,7 +53,7 @@ SECTOR_SIZE=512;
 # Create a NTFS file system.
 IMAGE_FILE="${SPECIMENS_PATH}/ntfs.raw";
 
-dd if=/dev/zero of=${IMAGE_FILE} bs=${SECTOR_SIZE} count=$(( ${IMAGE_SIZE} / ${SECTOR_SIZE} )) 2> /dev/null;
+dd if=/dev/zero of="${IMAGE_FILE}" bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null;
 
 mkntfs -F -q -L "ntfs_test" -s ${SECTOR_SIZE} ${IMAGE_FILE};
 
@@ -140,7 +140,7 @@ rm -f ${IMAGE_FILE};
 # Create a NTFS file system.
 IMAGE_FILE="${SPECIMENS_PATH}/ntfs.raw";
 
-dd if=/dev/zero of=${IMAGE_FILE} bs=${SECTOR_SIZE} count=$(( ${IMAGE_SIZE} / ${SECTOR_SIZE} )) 2> /dev/null;
+dd if=/dev/zero of="${IMAGE_FILE}" bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null;
 
 mkntfs -F -q -L "ntfs_test" -s ${SECTOR_SIZE} ${IMAGE_FILE};
 
@@ -228,7 +228,7 @@ rm -f ${IMAGE_FILE};
 # Create a NTFS file system.
 IMAGE_FILE="${SPECIMENS_PATH}/ntfs.raw";
 
-dd if=/dev/zero of=${IMAGE_FILE} bs=${SECTOR_SIZE} count=$(( ${IMAGE_SIZE} / ${SECTOR_SIZE} )) 2> /dev/null;
+dd if=/dev/zero of="${IMAGE_FILE}" bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null;
 
 mkntfs -F -q -L "ntfs_test" -s ${SECTOR_SIZE} ${IMAGE_FILE};
 
@@ -241,11 +241,12 @@ echo "file with pipes" > "${MOUNT_POINT}/file\|with\|pipes"
 echo "file with backslashes" > "${MOUNT_POINT}/file\\\\with\\\\backslashes"
 
 # Step 3 create a file containing a control character in the name and a hardlink with a carrot (^) instead of the control characters
-touch `printf "${MOUNT_POINT}/file\x03with\x04control\x04codes"`
-(cd ${MOUNT_POINT} && ln 'file'$'\003''with'$'\004''control'$'\004''codes' "file^with^control^codes")
+FILE_NAME=$(printf "%s/file\x03with\x04control\x04codes" "${MOUNT_POINT}")
+touch "${FILE_NAME}"
+(cd "${MOUNT_POINT}" && ln 'file'$'\003''with'$'\004''control'$'\004''codes' "file^with^control^codes")
 
 # Step 4 create a file named $OrphanFiles
-echo "file named $OrphanFiles" > "${MOUNT_POINT}/\$OrphanFiles"
+echo "file named \$OrphanFiles" > "${MOUNT_POINT}/\$OrphanFiles"
 
 sudo umount ${MOUNT_POINT};
 
@@ -259,7 +260,7 @@ rm -f ${IMAGE_FILE};
 # Create a NTFS file system.
 IMAGE_FILE="${SPECIMENS_PATH}/ntfs.raw";
 
-dd if=/dev/zero of=${IMAGE_FILE} bs=${SECTOR_SIZE} count=$(( ${IMAGE_SIZE} / ${SECTOR_SIZE} )) 2> /dev/null;
+dd if=/dev/zero of="${IMAGE_FILE}" bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null;
 
 mkntfs -F -q -L "ntfs_test" -s ${SECTOR_SIZE} ${IMAGE_FILE};
 
@@ -293,7 +294,7 @@ rm -f ${IMAGE_FILE};
 # Create a NTFS file system.
 IMAGE_FILE="${SPECIMENS_PATH}/ntfs.raw";
 
-dd if=/dev/zero of=${IMAGE_FILE} bs=${SECTOR_SIZE} count=$(( ${IMAGE_SIZE} / ${SECTOR_SIZE} )) 2> /dev/null;
+dd if=/dev/zero of="${IMAGE_FILE}" bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null;
 
 mkntfs -F -q -L "ntfs_test" -s ${SECTOR_SIZE} ${IMAGE_FILE};
 

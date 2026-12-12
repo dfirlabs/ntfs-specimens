@@ -17,7 +17,7 @@ assert_availability_binary()
 {
 	local BINARY=$1;
 
-	which ${BINARY} > /dev/null 2>&1;
+	which "${BINARY}" > /dev/null 2>&1;
 	if test $? -ne ${EXIT_SUCCESS};
 	then
 		echo "Missing binary: ${BINARY}";
@@ -32,14 +32,14 @@ create_test_file_entries_unicode()
 	MOUNT_POINT=$1;
 
 	# Create a directory
-	mkdir ${MOUNT_POINT}/testdir1
+	mkdir "${MOUNT_POINT}/testdir1"
 
 	set +e;
 
 	# Create a file for Unicode characters defined in UnicodeData.txt
-	for NUMBER in `cat UnicodeData.txt | sed 's/;.*$//'`;
+	while IFS=';' read -r NUMBER _
 	do
-		UNICODE_CHARACTER=`printf "%08x" $(( 0x${NUMBER} ))`;
+		UNICODE_CHARACTER=$(printf "%08x" $(( 0x${NUMBER} )));
 
 		# There are different methods to generate file names with Unicode characters
 		# using unicodetouch is currently the most comprehensive method.
@@ -62,20 +62,20 @@ create_test_file_entries_unicode()
 		# 	touch "${MOUNT_POINT}/testdir1/unicode_U+${UNICODE_CHARACTER}_${CHARACTER}";
 		# fi
 
-		(cd ${MOUNT_POINT}/testdir1 && ${UNICODETOUCH} $(( 0x${NUMBER} )) &> /dev/null)
+		(cd "${MOUNT_POINT}/testdir1" && "${UNICODETOUCH}" $(( 0x${NUMBER} )) &> /dev/null)
 
 		if test $? -ne 0;
 		then
 			echo "Unsupported: 0x${UNICODE_CHARACTER}";
 		fi
-	done
+	done < UnicodeData.txt
 
 	set -e;
 }
 
 assert_availability_binary dd;
 assert_availability_binary mkntfs;
-assert_availability_binary ${UNICODETOUCH};
+assert_availability_binary "${UNICODETOUCH}";
 
 SPECIMENS_PATH="specimens/mkntfs";
 
@@ -88,20 +88,20 @@ then
 	exit ${EXIT_FAILURE};
 fi
 
-if test -d ${SPECIMENS_PATH};
+if test -d "${SPECIMENS_PATH}";
 then
 	echo "Specimens directory: ${SPECIMENS_PATH} already exists.";
 
 	exit ${EXIT_FAILURE};
 fi
 
-mkdir -p ${SPECIMENS_PATH};
+mkdir -p "${SPECIMENS_PATH}";
 
 set -e;
 
 MOUNT_POINT="/mnt/ntfs";
 
-sudo mkdir -p ${MOUNT_POINT};
+sudo mkdir -p "${MOUNT_POINT}";
 
 IMAGE_SIZE=$(( 64 * 1024 * 1024 ));
 SECTOR_SIZE=512;
@@ -109,15 +109,15 @@ SECTOR_SIZE=512;
 # Create raw disk image with a NTFS file system and files for individual Unicode characters
 IMAGE_FILE="${SPECIMENS_PATH}/ntfs_unicode_files.raw";
 
-dd if=/dev/zero of=${IMAGE_FILE} bs=${SECTOR_SIZE} count=$(( ${IMAGE_SIZE} / ${SECTOR_SIZE} )) 2> /dev/null;
+dd if=/dev/zero of="${IMAGE_FILE}" bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null;
 
-mkntfs -F -q -L "ntfs_test" -s ${SECTOR_SIZE} ${IMAGE_FILE};
+mkntfs -F -q -L "ntfs_test" -s "${SECTOR_SIZE}" "${IMAGE_FILE}";
 
-sudo mount -o loop,rw,compression,streams_interface=windows ${IMAGE_FILE} ${MOUNT_POINT};
+sudo mount -o loop,rw,compression,streams_interface=windows "${IMAGE_FILE}" "${MOUNT_POINT}";
 
-create_test_file_entries_unicode ${MOUNT_POINT}
+create_test_file_entries_unicode "${MOUNT_POINT}"
 
-sudo umount ${MOUNT_POINT};
+sudo umount "${MOUNT_POINT}";
 
 exit ${EXIT_SUCCESS};
 

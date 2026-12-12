@@ -14,11 +14,11 @@ VERSION=$( mkntfs -V | sed -n '2p' | sed 's/^mkntfs v\(\S*\) .*$/\1/' )
 
 SPECIMENS_PATH="specimens/mkntfs-${VERSION}-many-files"
 
-mkdir -p ${SPECIMENS_PATH}
+mkdir -p "${SPECIMENS_PATH}"
 
 MOUNT_POINT="/mnt/ntfs"
 
-sudo mkdir -p ${MOUNT_POINT}
+sudo mkdir -p "${MOUNT_POINT}"
 
 SECTOR_SIZE=512
 
@@ -50,26 +50,26 @@ do
 	IMAGE_FILE="${SPECIMENS_PATH}/ntfs_${NUMBER_OF_FILES}_files.raw"
 
 	echo "Creating: NTFS; with: ${NUMBER_OF_FILES} files"
-	dd if=/dev/zero of=${IMAGE_FILE} bs=${SECTOR_SIZE} count=$(( ${IMAGE_SIZE} / ${SECTOR_SIZE} )) 2> /dev/null
+	dd if=/dev/zero of="${IMAGE_FILE}" bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
 
-	mkntfs -F -q -L "ntfs_test" -s ${SECTOR_SIZE} ${IMAGE_FILE}
+	mkntfs -F -q -L "ntfs_test" -s "${SECTOR_SIZE}" "${IMAGE_FILE}"
 
-	sudo mount -o loop,rw,compression,streams_interface=windows ${IMAGE_FILE} ${MOUNT_POINT}
+	sudo mount -o loop,rw,compression,streams_interface=windows "${IMAGE_FILE}" "${MOUNT_POINT}"
 
-	create_test_file_entries ${MOUNT_POINT}
+	create_test_file_entries "${MOUNT_POINT}"
 
 	# Create additional files
-	for NUMBER in `seq 3 ${NUMBER_OF_FILES}`
+	for NUMBER in $(seq 3 ${NUMBER_OF_FILES})
 	do
-		if test $(( ${NUMBER} % 2 )) -eq 0
+		if test $(( NUMBER % 2 )) -eq 0
 		then
-			touch ${MOUNT_POINT}/testdir1/TestFile${NUMBER}
+			touch "${MOUNT_POINT}/testdir1/TestFile${NUMBER}"
 		else
-			touch ${MOUNT_POINT}/testdir1/testfile${NUMBER}
+			touch "${MOUNT_POINT}/testdir1/testfile${NUMBER}"
 		fi
 	done
 
-	sudo umount ${MOUNT_POINT}
+	sudo umount "${MOUNT_POINT}"
 done
 
 exit ${EXIT_SUCCESS}
